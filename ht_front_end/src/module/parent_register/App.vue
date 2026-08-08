@@ -57,12 +57,14 @@ export default {
     confirmText() {
       this.note = '';
       if (this.form.parentid != '') {
-        this.d_display = "none";
-        this.textDisable = true;
+        this.d_display = "block";
+        this.textDisable = false;
         if (this.form.active == 0) {
           this.note = '成功申请,请耐心等待管理员审核';
+          return '修改申请';
         } else {
           this.note = '您的审核已经通过了';
+          return '修改信息';
         }
       }
       return '提交申请';
